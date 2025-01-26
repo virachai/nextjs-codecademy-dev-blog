@@ -32,6 +32,7 @@ export default function Post({
             src={image as StaticImageData} // Assert the type as StaticImageData
             alt={title}
             priority={priority} // Pass the priority prop to Image
+            fill={true} // Fill the container with the image
           />
         ) : (
           // Handle remote images as URL (string)

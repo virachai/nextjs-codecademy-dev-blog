@@ -24,7 +24,7 @@ export const nunito = Nunito({
 export const spaceMono = localFont({
   src: [
     {
-      path: "/fonts/SpaceMono-Bold.ttf", // Path to the local font
+      path: "./SpaceMono-Bold.ttf", // Path to the local font
       weight: "bold", // Font weight
       style: "normal", // Font style
     },
