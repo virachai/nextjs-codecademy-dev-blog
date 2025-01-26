@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css?family=Nunito");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -19,8 +20,6 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 } */
-
-@import url("https://fonts.googleapis.com/css?family=Nunito");
 
 body {
   min-height: 100vh;

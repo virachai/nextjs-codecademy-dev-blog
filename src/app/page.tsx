@@ -101,12 +101,13 @@
 // }
 
 import styles from "./page.module.css";
-import Post from "../components/Post/Post";
-import { POSTS, Post as PostType } from "../data/postData";
-import BlogThumbnail from "../public/blog_thumbnail.jpg";
+import Post from "@/components/Post/Post";
+import { POSTS, Post as PostType } from "@/data/postData";
+import BlogThumbnail from "../../public/blog_thumbnail.jpg"; // Import local image
 
 export default function Home() {
   const featuredPost = POSTS[Math.floor(Math.random() * POSTS.length)];
+
   return (
     <div>
       <main className={styles.main}>
@@ -118,15 +119,20 @@ export default function Home() {
         </div>
         <div className={styles.featuredPost}>
           <h2>Featured Post</h2>
-          <Post post={featuredPost} image={BlogThumbnail.src} local={true} />
+          <Post
+            post={featuredPost}
+            image={BlogThumbnail.src} // Pass image as string for remote URL
+            local={true} // Mark as local image
+            priority={true} // Add priority prop to ensure the featured post is preloaded
+          />
         </div>
         <ul className={styles.postsList}>
           {POSTS.map((post: PostType) => (
             <li key={post.slug} className={styles.postItem}>
               <Post
                 post={post}
-                image="https://images.unsplash.com/photo-1621193793262-4127d9855c91?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                local={false}
+                image="https://images.unsplash.com/photo-1621193793262-4127d9855c91?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" // Remote image URL
+                local={false} // Mark as remote image
               />
             </li>
           ))}
