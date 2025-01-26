@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -18,4 +18,39 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+@import url("https://fonts.googleapis.com/css?family=Nunito");
+
+body {
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  padding-top: 44px;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.urlBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.nunito {
+  font-family: "Nunito";
+}
+
+@font-face {
+  font-family: "SpaceMono";
+  src: local("SpaceMonoBold"), url(/fonts/SpaceMono-Bold.ttf) format("truetype");
+}
+
+.spaceMono {
+  font-family: "SpaceMono";
+  color: black;
+  font-size: 3rem;
 }

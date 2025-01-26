@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css?family=Nunito");
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  max-width: 70%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.postsList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1024px;
+}
+
+.postItem {
+  list-style-type: none;
+}
+
+.header {
+  text-align: center;
+  font-size: 1.5rem;
+}
+.featuredPost {
+  padding: 0;
+  margin-bottom: 20px;
+  max-width: 1024px;
+}
+
+.accent {
+  color: #574ae2;
+}
+
+@font-face {
+  font-family: "SpaceMono";
+  src: local("SpaceMonoBold"), url(/fonts/SpaceMono-Bold.ttf) format("truetype");
+}
+
+.spaceMono {
+  font-family: "SpaceMono";
+  color: black;
+  font-size: 3rem;
+}
+
+.nunito {
+  font-family: "Nunito";
+}
