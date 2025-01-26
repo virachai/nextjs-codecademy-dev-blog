@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css?family=Nunito");
+/* @import url("https://fonts.googleapis.com/css?family=Nunito"); */
 
-.main {
+/* .main {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,4 +51,70 @@
 
 .nunito {
   font-family: "Nunito";
+} */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  max-width: 70%;
+  margin: 0 auto;
 }
+
+.postsList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1024px;
+}
+
+.postItem {
+  list-style-type: none;
+}
+
+.header {
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.featuredPost {
+  padding: 0;
+  margin-bottom: 20px;
+  max-width: 1024px;
+}
+
+.accent {
+  color: #574ae2;
+}
+
+/* Remove previous @import rule */
+
+/* Use CSS variables for the fonts */
+body {
+  font-family: var(--font-inter), sans-serif; /* Default to Inter font */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-spaceMono-Bold), serif; /* Use SpaceMono for headings */
+}
+
+.nunito {
+  font-family: var(--font-nunito), sans-serif; /* Use Nunito for elements with 'nunito' class */
+}
+
+.spaceMono {
+  font-family: var(--font-spaceMono-Bold);
+}
+
+/* .nunito {
+  font-family: var(--font-nunito);
+} */
