@@ -13,11 +13,11 @@ export default function Home() {
       <main className={styles.main}>
         <div className={styles.header}>
           {/* Apply the spaceMono font to the <h1> */}
-          <h1 className={`${spaceMono.variable} ${styles.spaceMono}`}>
+          <h1 className={`${spaceMono.variable}`}>
             Codecademy <span className={styles.accent}>&lt;Dev&gt;</span> Blog
           </h1>
           {/* Apply the nunito font to the <h4> */}
-          <h4 className={`${nunito.variable} ${styles.nunito}`}>
+          <h4 className={`${nunito.variable}`}>
             A portal for Codecademy thoughts
           </h4>
         </div>

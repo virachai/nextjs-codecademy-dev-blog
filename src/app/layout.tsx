@@ -4,6 +4,13 @@ import Nav from "@/components/Nav/Nav";
 import UrlBar from "@/components/UrlBar/UrlBar";
 import { inter } from "./fonts"; // Import Inter font
 import Script from "next/script";
+import { Metadata } from "next"; // for layout.tsx and post/[slug]/page.tsx
+
+// Metadata already defined globally for the entire site
+export const metadata: Metadata = {
+  title: "Codecademy <Dev> Blog",
+  description: "A portal for Codecademy thoughts",
+};
 
 export default function RootLayout({
   children,
@@ -12,14 +19,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <title>Codecademy &lt;Dev&gt; Blog</title>
-        <meta
-          property="description"
-          content="A portal for Codecademy thoughts"
-        />
-      </head>
-      <body className={`${inter.variable} nunito antialiased`}>
+      <head>{/* No need to manually set title and description */}</head>
+      <body className={`${inter.variable} antialiased`}>
         <Nav />
         <div className="urlBar hidden">
           <UrlBar baseURL="http://localhost:4001" />
