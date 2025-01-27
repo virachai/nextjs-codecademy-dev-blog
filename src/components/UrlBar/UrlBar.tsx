@@ -14,7 +14,7 @@ export default function UrlBar({ baseURL }: { baseURL: string }) {
 
   useEffect(() => {
     setInputURL(baseURL + pathname);
-  }, [pathname]);
+  }, [pathname, baseURL]);
 
   return (
     <form action={navigate}>

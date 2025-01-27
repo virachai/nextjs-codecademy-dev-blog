@@ -17,7 +17,8 @@
 
 .postImage {
   width: 100%;
-  height: auto;
+  /* height: auto; */
+  aspect-ratio: 3 / 2; /* 1.5:1 aspect ratio (3:2) */
 }
 
 .title {

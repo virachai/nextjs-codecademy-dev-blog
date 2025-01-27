@@ -1,48 +1,61 @@
-"use client";
+// "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { POSTS_BY_SLUG } from "../../../data/postData";
 import { CONTENTS_BY_SLUG } from "../../../data/postContentData";
 import DownloadButton from "../../../components/DownloadButton/DownloadButton";
 import styles from "./page.module.css";
-import { Metadata } from "next"; // for layout.tsx and post/[slug]/page.tsx
+import type { Metadata } from "next";
+// import type { Metadata, ResolvingMetadata } from "next";
+// import { useEffect, useState } from "react";
 
 type PageProps = {
-  params: { slug: string }; // Changed this to be an immediate resolved object
+  params: Promise<{ slug: string }>; // `params` is now a Promise
 };
 
-type MetadataProps = {
-  params: {
-    slug: string;
-  };
-};
-
+// Dynamic metadata generation based on the slug
 export async function generateMetadata({
   params,
-}: MetadataProps): Promise<Metadata> {
-  const { slug } = params;
+}: PageProps): // parent: ResolvingMetadata
+Promise<Metadata> {
+  const { slug } = await params; // Unwrap the slug from params
+
+  // Fetch the post and content based on the slug
+  const post = POSTS_BY_SLUG[slug];
+  const content = CONTENTS_BY_SLUG[slug];
+
+  if (!post || !content) {
+    return {
+      title: "Post not found",
+      description: "This post could not be found.",
+    };
+  }
+
+  // Generate metadata dynamically
   return {
-    title: `Post: ${slug}`,
-    description: `Details about the post ${slug}`,
+    title: post.title,
+    description: post.summary || "No description available.",
+    openGraph: {
+      title: post.title,
+      description: post.summary,
+      images: ["https://images.unsplash.com/photo-1621193793262-4127d9855c91"], // You can customize or replace with actual image URLs if available
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["https://images.unsplash.com/photo-1621193793262-4127d9855c91"], // You can replace this with a dynamic image URL if needed
+    },
   };
 }
 
-export default function Page({ params }: PageProps) {
-  const [slug, setSlug] = useState<string | null>(null);
+export default function Page({ params }: { params: { slug: string } }) {
+  const { slug } = params; // Unwrap the slug from params
 
-  useEffect(() => {
-    setSlug(params.slug); // Immediately use the resolved slug
-  }, [params]);
-
-  if (!slug) {
-    return <div>Loading...</div>;
-  }
-
+  // Fetch the post and content based on the slug
   const post = POSTS_BY_SLUG[slug];
   const content = CONTENTS_BY_SLUG[slug];
 
   if (!post) {
-    throw new Error(`Post not found for slug: ${slug}`);
+    throw new Error(`Post not found for slug: ${post}`);
   }
 
   return (
