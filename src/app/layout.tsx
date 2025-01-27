@@ -24,13 +24,14 @@ export default function RootLayout({
         <div className="urlBar hidden">
           <UrlBar baseURL="http://localhost:4001" />
         </div>
+        {/* Using Script component to load the scripts after interactivity */}
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
-          strategy="afterInteractive"
+          strategy="afterInteractive" // Load after the page begins to become interactive
         />
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
-          strategy="afterInteractive"
+          strategy="afterInteractive" // Same here, load after interactivity begins
         />
         {children}
         <Footer />

@@ -33,8 +33,8 @@ export default function Post({
             alt={title}
             priority={priority} // Pass the priority prop to Image
             // fill={true} // Fill the container with the image
-            width={500} // You should specify width and height for remote images
-            height={500}
+            width={1024} // You should specify width and height for remote images
+            height={638}
           />
         ) : (
           // Handle remote images as URL (string)
