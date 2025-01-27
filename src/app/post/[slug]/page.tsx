@@ -1,13 +1,9 @@
-// "use client";
-
 import React from "react";
 import { POSTS_BY_SLUG } from "../../../data/postData";
 import { CONTENTS_BY_SLUG } from "../../../data/postContentData";
 import DownloadButton from "../../../components/DownloadButton/DownloadButton";
 import styles from "./page.module.css";
 import type { Metadata } from "next";
-// import type { Metadata, ResolvingMetadata } from "next";
-// import { useEffect, useState } from "react";
 
 type PageProps = {
   params: Promise<{ slug: string }>; // `params` is now a Promise
@@ -47,8 +43,12 @@ Promise<Metadata> {
   };
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const { slug } = params; // Unwrap the slug from params
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const slug = (await params).slug;
 
   // Fetch the post and content based on the slug
   const post = POSTS_BY_SLUG[slug];
