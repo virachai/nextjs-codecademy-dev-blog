@@ -1,7 +1,7 @@
 import React from "react";
-import { POSTS_BY_SLUG } from "../../../data/postData";
-import { CONTENTS_BY_SLUG } from "../../../data/postContentData";
-import DownloadButton from "../../../components/DownloadButton/DownloadButton";
+import { POSTS_BY_SLUG } from "@/data/postData";
+import { CONTENTS_BY_SLUG } from "@/data/postContentData";
+import DownloadButton from "@/components/DownloadButton/DownloadButton";
 import styles from "./page.module.css";
 import type { Metadata } from "next";
 
